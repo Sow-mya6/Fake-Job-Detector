@@ -1,0 +1,22 @@
+{
+  "accuracy": 0.9751,
+  "precision": 0.6858,
+  "recall": 0.896,
+  "f1_score": 0.7769,
+  "roc_auc": 0.9858,
+  "confusion_matrix": [
+    [
+      3332,
+      71
+    ],
+    [
+      18,
+      155
+    ]
+  ],
+  "train_size": 14304,
+  "test_size": 3576,
+  "total_samples": 17880,
+  "fake_count": 866,
+  "real_count": 17014
+}

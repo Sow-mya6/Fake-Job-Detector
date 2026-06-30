@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobShield | AI Job Scam Detector</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+
+        <div class="logo-shield">
+            🛡
+        </div>
+
+        JobShield
+
+    </div>
+
+    <div class="badge">
+        🤖 AI Powered Fraud Detection
+    </div>
+
+</header>
+
+<div class="hero">
+
+    <div class="hero-tag">
+        AI-Powered Job Verification
+    </div>
+
+    <h1>
+
+        Protect Yourself From
+        <br>
+
+        <span>
+            Fake Job Scams
+        </span>
+
+    </h1>
+
+    <p>
+
+        JobShield intelligently analyzes job descriptions to identify
+        suspicious recruitment patterns, helping job seekers avoid
+        fraudulent opportunities before applying.
+
+    </p>
+
+</div>
+
+<div class="container">
+
+<div class="features-grid">
+
+<div class="feature-card">
+
+<div class="feature-icon">
+🛡️
+</div>
+
+<div class="feature-title">
+Scam Detection
+</div>
+
+<div class="feature-desc">
+Detects suspicious job advertisements using Artificial Intelligence.
+</div>
+
+</div>
+
+<div class="feature-card">
+
+<div class="feature-icon">
+⚡
+</div>
+
+<div class="feature-title">
+Instant Analysis
+</div>
+
+<div class="feature-desc">
+Analyzes complete job descriptions in just a few seconds.
+</div>
+
+</div>
+
+<div class="feature-card">
+
+<div class="feature-icon">
+🤖
+</div>
+
+<div class="feature-title">
+AI Powered
+</div>
+
+<div class="feature-desc">
+Uses intelligent language analysis to identify fraudulent hiring patterns.
+</div>
+
+</div>
+
+<div class="feature-card">
+
+<div class="feature-icon">
+🔒
+</div>
+
+<div class="feature-title">
+Privacy First
+</div>
+
+<div class="feature-desc">
+Your job descriptions are analyzed securely and are never stored.
+</div>
+
+</div>
+
+</div>
+
+<div class="input-card">
+
+<div class="input-label">
+
+<div class="input-label-icon">
+
+📋
+
+</div>
+
+Paste Job Description
+
+</div>
+
+<div class="sample-buttons">
+
+<button
+class="reset-btn"
+onclick="loadRealExample()">
+
+Try Genuine Example
+
+</button>
+
+<button
+class="reset-btn"
+onclick="loadFakeExample()">
+
+Try Scam Example
+
+</button>
+
+</div>
+
+<textarea
+
+id="jobInput"
+
+placeholder="Paste the complete job description here...">
+
+</textarea>
+
+<div
+class="error-box"
+id="errorBox">
+
+</div>
+
+<div class="cta-wrap">
+
+<button
+
+id="analyzeBtn"
+
+class="btn-primary"
+
+onclick="analyzeJob()">
+
+🔍 Analyze Job Posting
+
+</button>
+
+</div>
+
+</div>
+
+<div
+
+class="loading"
+
+id="loading">
+
+<div class="spinner">
+
+</div>
+
+<div class="loading-text">
+
+Analyzing Job Posting...
+
+</div>
+
+</div>
+
+<div id="results">
+
+<div
+
+class="verdict-card"
+
+id="verdictCard">
+
+<div
+
+class="verdict-icon"
+
+id="verdictIcon">
+
+</div>
+
+<div class="verdict-text">
+
+<div
+
+class="verdict-label"
+
+id="verdictLabel">
+
+</div>
+
+<div
+
+class="verdict-sub"
+
+id="verdictSub">
+
+</div>
+
+</div>
+
+</div>
+
+<div class="confidence-card-main">
+
+<div class="confidence-header">
+
+<span class="confidence-title">
+
+Prediction Confidence
+
+</span>
+
+<span
+
+class="confidence-percent"
+
+id="confidencePercent">
+
+0%
+
+</span>
+
+</div>
+
+<div class="confidence-bar-track-main">
+
+<div
+
+id="confidenceBarMain"
+
+class="confidence-bar-fill-main">
+
+</div>
+
+</div>
+
+</div>
+
+<div class="confidence-row">
+
+<div class="confidence-card">
+
+<div class="confidence-label">
+
+Real Confidence
+
+</div>
+
+<div class="confidence-bar-track">
+
+<div
+
+id="realBar"
+
+class="confidence-bar-fill real">
+
+</div>
+
+</div>
+
+<div
+
+class="confidence-value"
+
+id="realValue">
+
+</div>
+
+</div>
+
+<div class="confidence-card">
+
+<div class="confidence-label">
+
+Fake Confidence
+
+</div>
+
+<div class="confidence-bar-track">
+
+<div
+
+id="fakeBar"
+
+class="confidence-bar-fill fake">
+
+</div>
+
+</div>
+
+<div
+
+class="confidence-value"
+
+id="fakeValue">
+
+</div>
+
+</div>
+
+</div>
+
+<div class="result-section">
+
+<div class="section-title">
+
+🚩 Common Scam Indicators
+
+</div>
+
+<ul
+
+id="flagsList"
+
+class="flags-list">
+
+</ul>
+
+<div
+
+id="noFlagsMsg"
+
+class="no-flags"
+
+style="display:none;">
+
+No major scam indicators detected.
+
+</div>
+
+</div>
+
+<div class="result-actions">
+
+<button
+
+class="reset-btn"
+
+onclick="resetApp()">
+
+Check Another Posting
+
+</button>
+
+</div>
+
+</div>
+
+<div class="result-section">
+
+<div class="section-title">
+
+ℹ Disclaimer
+
+</div>
+
+<p>
+
+JobShield provides an AI-assisted prediction based on textual
+patterns found in job advertisements.
+
+Always verify opportunities through the company's official
+careers website before applying or making any payment.
+
+</p>
+
+</div>
+
+</div>
+
+<footer>
+
+<div class="footer-title">
+
+JobShield
+
+</div>
+
+<div class="footer-sub">
+
+AI Powered Job Scam Detection
+
+</div>
+
+<div class="footer-tech">
+
+© 2026 JobShield • Helping Job Seekers Stay Safe
+
+</div>
+
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
